@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Amirbek"/>
+        <attribute name="authors" value="IT Park Bogot 11"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-18 12:35:31 "/>
+        <attribute name="created" value="SVQgUGFyayBCb2dvdCAxMTtERVNLVE9QLVZUM0hNVk07MjAyNi0xMi0xNjsiMDI6MDA6NDMgIjszNTU2"/>
+        <attribute name="edited" value="SVQgUGFyayBCb2dvdCAxMTtERVNLVE9QLVZUM0hNVk07MjAyNi0xMi0xODsiMTI6MzU6MzEgIjsyOzM2NzM="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="pin, kiritilganPin, tanlov" type="Integer" array="False" size=""/>
+            <declare name="balans, summa" type="Integer" array="False" size=""/>
+            <assign variable="pin" expression="1234"/>
+            <assign variable="balans" expression="1000000"/>
+            <assign variable="tanlov" expression="0"/>
+            <output expression="&quot;pinkod kiriting:&quot;" newline="True"/>
+            <input variable="kiritilganPin"/>
+            <if expression="kiritilganPin == pin">
+                <then>
+                    <while expression="tanlov != 4">
+                        <output expression="&quot;1-Balans | 2-Pul yechish | 3-Pul kiritish | 4-Chiqish&quot;" newline="True"/>
+                        <input variable="tanlov"/>
+                        <if expression="tanlov == 1">
+                            <then>
+                                <output expression="&quot;Balansingiz: &quot; &amp; balans" newline="True"/>
+                            </then>
+                            <else>
+                                <if expression="tanlov == 2">
+                                    <then>
+                                        <output expression="&quot;Summani kiriting:&quot;" newline="True"/>
+                                        <input variable="summa"/>
+                                        <if expression="summa &lt;= balans &amp;&amp; summa &gt; 0">
+                                            <then>
+                                                <assign variable="balans" expression="balans - summa"/>
+                                                <output expression="&quot;Qolgan balans: &quot; &amp; balans" newline="True"/>
+                                            </then>
+                                            <else>
+                                                <output expression="&quot;Mablag' yetarli emas!&quot;" newline="True"/>
+                                            </else>
+                                        </if>
+                                    </then>
+                                    <else>
+                                        <if expression="tanlov == 3">
+                                            <then>
+                                                <output expression="&quot;Summani kiriting:&quot;" newline="True"/>
+                                                <input variable="summa"/>
+                                                <if expression="summa &gt; 0">
+                                                    <then>
+                                                        <assign variable="balans" expression="balans + summa"/>
+                                                        <output expression="&quot;Yangi balans: &quot; &amp; balans" newline="True"/>
+                                                    </then>
+                                                    <else>
+                                                        <output expression="&quot;Noto'g'ri summa!&quot;" newline="True"/>
+                                                    </else>
+                                                </if>
+                                            </then>
+                                            <else>
+                                                <if expression="tanlov == 4">
+                                                    <then>
+                                                        <output expression="&quot;Xayr!&quot;" newline="True"/>
+                                                    </then>
+                                                    <else>
+                                                        <output expression="&quot;Noto'g'ri tanlov!&quot;" newline="True"/>
+                                                    </else>
+                                                </if>
+                                            </else>
+                                        </if>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </while>
+                </then>
+                <else>
+                    <output expression="&quot;PIN-kod xato!&quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>
